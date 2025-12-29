@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Generated Graphs - Audio Feature Analysis</h2>
+  <div class="row">
+    {% for graph_html in graphs %}
+    <div class="col-12 mb-4">
+      {{ graph_html|safe }}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Detailed Explanations Section -->
+  <div class="mt-5">
+    <h3 class="text-center mb-4">Detailed Graph Explanations</h3>
+
+    <div class="accordion" id="graphExplanations">
+      <!-- Spectrogram of Original Audio Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Spectrogram of Original Audio
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>The Spectrogram converts audio signals into visual representations, showing how frequency content changes over time. This is the first step in audio-to-image conversion for bird voice analysis.</p>
+            <h5>How it works:</h5>
+            <ul>
+              <li><strong>X-axis:</strong> Time (seconds) through the audio recording</li>
+              <li><strong>Y-axis:</strong> Frequency (Hz) components present in the signal</li>
+              <li><strong>Color intensity:</strong> Amplitude/magnitude of each frequency at each time point</li>
+              <li><strong>Patterns:</strong> Horizontal lines show sustained frequencies, vertical lines show transients</li>
+            </ul>
+            <h5>How the graph is plotted:</h5>
+            <ul>
+              <li><strong>Audio Loading:</strong> Reads WAV/MP3 file using librosa.load() with sample rate extraction</li>
+              <li><strong>STFT Calculation:</strong> Applies Short-Time Fourier Transform using <code>librosa.stft(y, n_fft=2048, hop_length=512)</code></li>
+              <li><strong>Magnitude Conversion:</strong> Takes absolute value <code>np.abs(stft)</code> and converts to dB scale <code>librosa.amplitude_to_db(S)</code></li>
+              <li><strong>Plotly Function:</strong> Uses <code>go.Heatmap(z=db, x=times, y=freqs, colorscale='Viridis')</code></li>
+              <li><strong>Visualization:</strong> Heatmap with viridis color scale where brighter colors represent stronger frequency components</li>
+              <li><strong>Layout:</strong> Adds title 'Spectrogram' with x-axis 'Time (s)' and y-axis 'Frequency (Hz)'</li>
+              <li><strong>Rendering:</strong> Converts to HTML using <code>pio.to_html(fig, full_html=False)</code> for web display</li>
+            </ul>
+            <p>The spectrogram reveals the harmonic structure and temporal evolution of bird vocalizations, essential for species identification and audio-to-image conversion analysis.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mel Spectrogram Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+            Mel Spectrogram
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>The Mel Spectrogram transforms audio into a visual representation using the mel scale, which mimics human auditory perception. This is a key step in converting audio signals to image-like data for machine learning analysis.</p>
+            <h5>How it works:</h5>
+            <ul>
+              <li><strong>X-axis:</strong> Time progression through the audio signal</li>
+              <li><strong>Y-axis:</strong> Mel frequency bins (perceptually spaced frequencies)</li>
+              <li><strong>Color intensity:</strong> Energy levels in each time-frequency bin</li>
+              <li><strong>Mel Scale:</strong> Frequencies spaced according to human hearing sensitivity</li>
+            </ul>
+            <h5>How the graph is plotted:</h5>
+            <ul>
+              <li><strong>Audio Loading:</strong> Reads audio file using <code>librosa.load(audio_path, sr=None)</code></li>
+              <li><strong>Mel Spectrogram:</strong> Computes using <code>librosa.feature.melspectrogram(y=y, sr=sr, n_mels=128, fmax=8000)</code></li>
+              <li><strong>Log Scaling:</strong> Converts to log scale with <code>librosa.power_to_db(mel_spec)</code></li>
+              <li><strong>Plotly Function:</strong> Uses <code>go.Heatmap(z=log_mel_spec, x=times, y=mel_freqs, colorscale='Viridis')</code></li>
+              <li><strong>Visualization:</strong> Heatmap showing time-frequency energy distribution</li>
+              <li><strong>Layout:</strong> Adds title 'Mel Spectrogram' with x-axis 'Time (s)' and y-axis 'Mel Frequency'</li>
+              <li><strong>Rendering:</strong> Converts to HTML using <code>pio.to_html(fig, full_html=False)</code> for web display</li>
+            </ul>
+            <p>The mel spectrogram serves as the primary image representation of audio data, enabling computer vision techniques to analyze bird vocalizations through image processing methods.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Reconstruction from Image Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+            Audio Reconstruction from Image
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>This visualization shows the process of converting spectrogram images back into audio waveforms, completing the image-to-audio conversion cycle.</p>
+            <h5>How it works:</h5>
+            <ul>
+              <li><strong>X-axis:</strong> Time progression through the reconstructed audio signal</li>
+              <li><strong>Y-axis:</strong> Amplitude values of the reconstructed waveform</li>
+              <li><strong>Waveform:</strong> Shows the time-domain representation of the synthesized audio</li>
+              <li><strong>Quality:</strong> Indicates how well the original audio characteristics are preserved</li>
+            </ul>
+            <h5>How the graph is plotted:</h5>
+            <ul>
+              <li><strong>Image Processing:</strong> Loads spectrogram image using <code>plt.imread(image_path)</code></li>
+              <li><strong>Inverse Transform:</strong> Applies Griffin-Lim algorithm using <code>librosa.griffinlim(S)</code> to reconstruct audio</li>
+              <li><strong>Waveform Generation:</strong> Converts magnitude spectrogram back to time-domain signal</li>
+              <li><strong>Plotly Function:</strong> Uses <code>go.Scatter(x=time_axis, y=waveform, mode='lines')</code> to plot the reconstructed waveform</li>
+              <li><strong>Visualization:</strong> Line plot showing amplitude variations over time</li>
+              <li><strong>Layout:</strong> Adds title 'Reconstructed Audio Waveform' with x-axis 'Time (s)' and y-axis 'Amplitude'</li>
+              <li><strong>Rendering:</strong> Converts to HTML using <code>pio.to_html(fig, full_html=False)</code> for web display</li>
+            </ul>
+            <p>The reconstructed waveform demonstrates the fidelity of the audio-to-image-to-audio conversion process, showing how well the original bird vocalization characteristics are maintained through the transformation cycle.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image-to-Audio Conversion Quality Metrics Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+            Image-to-Audio Conversion Quality Metrics
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>This table quantifies the quality and fidelity of the audio reconstruction process from spectrogram images, measuring how well the conversion preserves original audio characteristics.</p>
+            <h5>How it works:</h5>
+            <ul>
+              <li><strong>Signal-to-Noise Ratio (SNR):</strong> Measures reconstruction quality by comparing signal power to noise power</li>
+              <li><strong>Mean Squared Error (MSE):</strong> Quantifies the average squared difference between original and reconstructed signals</li>
+              <li><strong>Peak Signal-to-Noise Ratio (PSNR):</strong> Ratio between maximum signal power and corrupting noise power</li>
+              <li><strong>Structural Similarity Index (SSIM):</strong> Measures perceived quality degradation in structural information</li>
+            </ul>
+            <h5>How the graph is plotted:</h5>
+            <ul>
+              <li><strong>Metrics Calculation:</strong> Computes SNR, MSE, PSNR, and SSIM by comparing original audio with reconstructed waveform</li>
+              <li><strong>Data Preparation:</strong> Creates table data with metric names and calculated values for each conversion</li>
+              <li><strong>Table Creation:</strong> Uses <code>go.Table(header=dict(values=['Metric', 'Value']), cells=dict(values=[metrics, values]))</code></li>
+              <li><strong>Visualization:</strong> Creates a table with color-coded cells indicating quality levels (green=good, yellow=moderate, red=poor)</li>
+              <li><strong>Layout:</strong> Adds title 'Audio Reconstruction Quality Metrics' with appropriate styling</li>
+              <li><strong>Rendering:</strong> Converts to HTML using <code>pio.to_html(fig, full_html=False)</code> for web display</li>
+            </ul>
+            <p>These metrics provide quantitative assessment of the image-to-audio conversion fidelity, helping evaluate the effectiveness of the spectrogram-based audio reconstruction process.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANN Architecture Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+            Artificial Neural Network Architecture
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>This diagram visualizes the structure of the Artificial Neural Network used for bird voice classification.</p>
+            <h5>How it works:</h5>
+            <ul>
+              <li><strong>Input Layer:</strong> Receives audio features extracted from bird recordings</li>
+              <li><strong>Hidden Layers:</strong> Process and transform the input features through learned patterns</li>
+              <li><strong>Output Layer:</strong> Produces classification probabilities for each bird species</li>
+              <li><strong>Connections:</strong> Represent learned weights that determine feature importance</li>
+            </ul>
+            <h5>How the graph is plotted:</h5>
+            <ul>
+              <li><strong>Network Definition:</strong> Creates layer sizes [input_features, 64, 32, num_classes] for the ANN structure</li>
+              <li><strong>Node Positioning:</strong> Calculates x,y coordinates for each node in the network layers</li>
+              <li><strong>Edge Creation:</strong> Uses <code>go.Scatter</code> with mode='lines' to draw connections between layers</li>
+              <li><strong>Node Visualization:</strong> Uses <code>go.Scatter</code> with mode='markers+text' to draw nodes with layer labels</li>
+              <li><strong>Layout:</strong> Adds title 'ANN Architecture' with custom axis ranges and removes grid lines</li>
+              <li><strong>Rendering:</strong> Converts to HTML using <code>pio.to_html(fig, full_html=False)</code> for web display</li>
+            </ul>
+            <p>The network architecture shows a feedforward design with multiple layers. Audio signals are first converted to numerical features (MFCCs, chroma, spectral features), then processed through the network to identify bird species patterns.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Feature Extraction Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSix">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+            Audio Feature Extraction Process
+          </button>
+        </h2>
+        <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>Before feeding audio into the neural network, raw waveforms are converted to meaningful numerical features.</p>
+            <h5>Feature Extraction Steps:</h5>
+            <ol>
+              <li><strong>Load Audio:</strong> Read WAV/MP3 files using librosa library</li>
+              <li><strong>Extract Features:</strong>
+                <ul>
+                  <li><strong>MFCCs (Mel-Frequency Cepstral Coefficients):</strong> Represent spectral characteristics</li>
+                  <li><strong>Chroma Features:</strong> Capture pitch and harmony information</li>
+                  <li><strong>Spectral Centroid:</strong> Indicates brightness of the sound</li>
+                  <li><strong>Spectral Bandwidth:</strong> Measures spread of frequencies</li>
+                  <li><strong>Spectral Roll-off:</strong> Frequency below which 85% of energy is concentrated</li>
+                  <li><strong>Zero-Crossing Rate:</strong> Rate of sign changes, indicating noisiness</li>
+                  <li><strong>RMS Energy:</strong> Root mean square energy of the signal</li>
+                </ul>
+              </li>
+              <li><strong>Feature Vector:</strong> Combine all features into a fixed-length numerical array</li>
+              <li><strong>Normalization:</strong> Scale features using StandardScaler for consistent ranges</li>
+            </ol>
+            <p>These features capture different aspects of bird vocalizations that help distinguish between species.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Training Explanation -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSeven">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+            Model Training Process
+          </button>
+        </h2>
+        <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#graphExplanations">
+          <div class="accordion-body">
+            <p>The training process teaches the neural network to recognize patterns in bird vocalizations.</p>
+            <h5>Training Steps:</h5>
+            <ol>
+              <li><strong>Data Preparation:</strong> Load audio files, extract features, create labels</li>
+              <li><strong>Model Initialization:</strong> Create ANN with input, hidden, and output layers</li>
+              <li><strong>Forward Pass:</strong> Input features flow through network to generate predictions</li>
+              <li><strong>Loss Calculation:</strong> Compare predictions with true labels using cross-entropy loss</li>
+              <li><strong>Backpropagation:</strong> Calculate gradients and update network weights</li>
+              <li><strong>Optimization:</strong> Use Adam optimizer to minimize loss over multiple epochs</li>
+              <li><strong>Validation:</strong> Test model on unseen data to prevent overfitting</li>
+            </ol>
+            <p>The training curves (accuracy and loss plots) show how the model improves its ability to classify bird species over time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

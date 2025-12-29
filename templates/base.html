@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BirdsSoundCassification</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      * {
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        overflow-x: hidden; /* Prevent horizontal scrollbar */
+      }
+
+      .top-bar {
+        width: 100%;
+        height: 12vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .prj_title {
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 2rem;
+        display: inline-block;
+        position: relative;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .prj_title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #70dbf3, #a8edea);
+        transition: width 0.3s ease;
+      }
+
+      .prj_title:hover::after {
+        width: 0%;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: 88vh;
+      }
+
+      .sidebar {
+        width: 250px;
+        height: 88vh;
+        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        transition: width 0.3s ease;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar .nav-item {
+        width: 100%;
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .sidebar .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+        color: #ecf0f1;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        margin: 0 10px;
+      }
+
+      .sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar .nav-link i {
+        font-size: 1.5rem;
+        margin-right: 10px;
+      }
+
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+      }
+
+      .content {
+        flex: 1;
+        height: 88vh;
+        overflow-y: auto;
+        background-color: #f8f9fa;
+      }
+
+      /* Toggle button for sidebar */
+      .sidebar-toggle {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 1000;
+      }
+
+      /* For responsive layout */
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 70px;
+        }
+        .sidebar .nav-link span {
+          display: none;
+        }
+        .sidebar .nav-link i {
+          margin-right: 0;
+        }
+        .prj_title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <h1 class="prj_title">BIRD VOICE DETECTION</h1>
+    </div>
+
+    <div class="main">
+      <div class="sidebar" id="sidebar">
+        <nav>
+          <div class="nav-item">
+            <a href="/home" class="nav-link">
+              <i class="fas fa-brain"></i>
+              <span>Prediction</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="/generated_graph" class="nav-link">
+              <i class="fas fa-chart-line"></i>
+              <span>Graphs</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="/password" class="nav-link">
+              <i class="fas fa-key"></i>
+              <span>Password</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="/logout" class="nav-link">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+
+    <script>
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('sidebar');
+
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+      });
+    </script>
+  </body>
+</html>

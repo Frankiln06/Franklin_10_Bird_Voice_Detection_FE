@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verify OTP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eee;
+      padding: 40px;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #1DA1F2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #message {
+      color: red;
+      margin-top: 10px;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      color: #1DA1F2;
+      text-decoration: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Verify OTP</h2>
+    <form action="/verify_otp" method="POST">
+      <input type="text" name="otp" placeholder="Enter 6-digit OTP" required maxlength="6" />
+      <button type="submit">Verify</button>
+    </form>
+    <div id="message">{{ msg }}</div>
+    <a href="/forgetpassword">Back to Forgot Password</a>
+  </div>
+</body>
+</html>

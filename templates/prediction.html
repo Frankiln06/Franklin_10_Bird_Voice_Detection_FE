@@ -1,0 +1,630 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .content {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .forms_container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 20px;
+  }
+
+  .voice_form {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: center;
+  }
+
+  .voice_form h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .voice_form input[type="file"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px dashed #667eea;
+    border-radius: 10px;
+    background: #f8f9fa;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .voice_form input[type="file"]:hover {
+    border-color: #764ba2;
+    background: #e9ecef;
+  }
+
+  .button {
+    margin-top: 20px;
+    overflow: hidden;
+    position: relative;
+    width: 180px;
+    height: 45px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  }
+
+  .button button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: none;
+    outline: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .image_form {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: center;
+  }
+
+  .image_form h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .image_form input[type="file"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px dashed #667eea;
+    border-radius: 10px;
+    background: #f8f9fa;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .image_form input[type="file"]:hover {
+    border-color: #764ba2;
+    background: #e9ecef;
+  }
+
+  .result_container {
+    width: 90%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .result_inner {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #op_img {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #emotionEmoji {
+    width: 200px;
+    height: 200px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  #op_pre {
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h2 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  audio {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .wiki_link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .wiki_link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .loader {
+    width: 60px;
+    height: 60px;
+    border: 4px dotted #667eea;
+    border-style: solid solid dotted dotted;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    animation: rotation 2s linear infinite;
+    margin: 20px 0;
+  }
+
+  .loader::after {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    border: 4px dotted #764ba2;
+    border-style: solid solid dotted;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: rotationBack 1s linear infinite;
+    transform-origin: center center;
+  }
+
+  @keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes rotationBack {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+  }
+
+  .error_msg {
+    color: #e74c3c;
+    font-weight: 600;
+    text-align: center;
+    margin: 20px 0;
+  }
+    
+  .clear_button {
+    margin-top: 20px;
+    overflow: hidden;
+    position: relative;
+    width: 150px;
+    height: 45px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .clear_button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+  }
+
+  .clear_button button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .conversion_details {
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .conversion_details h3 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .details_section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .details_section h4 {
+    color: #34495e;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 5px;
+  }
+
+  .details_section ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+
+  .details_section li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  .details_section li strong {
+    color: #667eea;
+  }
+
+  .details_section ul ul {
+    padding-left: 20px;
+  }
+
+  .details_section ul ul li {
+    list-style-type: disc;
+    margin-bottom: 5px;
+  }
+
+  @media (max-width: 768px) {
+    .forms_container {
+      flex-direction: column;
+    }
+    .result_inner {
+      flex-direction: column;
+    }
+    .voice_form, .image_form, .result_container {
+      width: 95%;
+      padding: 20px;
+    }
+    #emotionEmoji {
+      width: 150px;
+      height: 150px;
+    }
+    .conversion_details {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+  }
+</style>
+
+<div class="forms_container">
+  <div class="voice_form">
+    <h3>🎵 Bird Voice Detection</h3>
+    <form
+      action="/predict"
+      method="POST"
+      enctype="multipart/form-data"
+      id="form_load"
+    >
+      <input
+        type="file"
+        required
+        name="file_"
+        id="file_"
+        accept="audio/*"
+      />
+      <div class="button">
+        <button type="submit">Analyze Audio</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="image_form">
+    <h3>🖼️ Image to Bird Audio</h3>
+    <form action="/image-to-audio" method="POST" enctype="multipart/form-data" id="img_form">
+      <input
+        type="file"
+        accept="image/*"
+        required
+        name="image_file"
+        id="image_file"
+      />
+      <div class="button">
+        <button type="submit">Find Bird Audio</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if msg %}
+<div class="error_msg">{{ msg }}</div>
+{% endif %}
+
+
+
+{% if img_res %}
+<div class="result_container">
+  <div class="result_inner">
+    <div id="op_img">
+      <img src="/{{ b_img if b_img else '' }}" alt="{{ img_res }}" id="emotionEmoji" />
+    </div>
+    <div id="op_pre">
+      <h2>Matched Bird: {{ img_res }}</h2>
+      {% if img_audio %}
+      <audio controls id="imgAudio">
+        <source id="imgAudioSource" src="/static/audio/{{ img_audio }}" type="audio/{{ img_audio.split('.')[-1] }}" />
+        Your browser does not support the audio tag.
+      </audio>
+      {% else %}
+      <p style="color: #e74c3c; font-weight: bold;">No real recording found for {{ img_res }}.</p>
+      {% endif %}
+      {% if wiki_url %}
+      <a href="{{ wiki_url }}" target="_blank" class="wiki_link">Learn more on Wikipedia</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="conversion_details">
+    <h3>How the Image-to-Audio Conversion Works</h3>
+    <div class="details_section">
+      <h4>🖼️ Image Processing Algorithm</h4>
+      <p><strong>Step 1: Image Upload and Preprocessing</strong></p>
+      <ul>
+        <li>The uploaded image file is saved to the server temporarily</li>
+        <li>Image is processed to extract visual features for bird identification</li>
+      </ul>
+
+      <p><strong>Step 2: Bird Species Matching</strong></p>
+      <ul>
+        <li><strong>Primary Method (if Pillow available):</strong> Uses Average Hash (aHash) algorithm
+          <ul>
+            <li>Image is converted to grayscale and resized to 8x8 pixels</li>
+            <li>Computes average pixel value and creates binary hash based on comparison</li>
+            <li>Compares hash with pre-computed hashes of known bird images</li>
+            <li>Uses Hamming distance to find closest matches (threshold: ≤12)</li>
+          </ul>
+        </li>
+        <li><strong>Fallback Method:</strong> Filename-based heuristic matching
+          <ul>
+            <li>Extracts bird name from uploaded image filename</li>
+            <li>Searches for matching bird names in existing database</li>
+            <li>If no match found, registers new bird species in the system</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p><strong>Step 3: Audio Retrieval</strong></p>
+      <ul>
+        <li>Once bird species is identified, searches for corresponding audio recording</li>
+        <li><strong>Local Search:</strong> Checks static/audio directory for existing recordings</li>
+        <li><strong>Online Search (if not found locally):</strong> Queries xeno-canto API
+          <ul>
+            <li>Searches for recordings using bird species name</li>
+            <li>Downloads the first available recording if found</li>
+            <li>Saves recording to static/audio directory for future use</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p><strong>Step 4: Result Presentation</strong></p>
+      <ul>
+        <li>Displays matched bird image and species name</li>
+        <li>Provides audio playback if recording is available</li>
+        <li>Links to Wikipedia page for additional bird information</li>
+        <li>If no audio found, displays appropriate message</li>
+      </ul>
+    </div>
+
+    <div class="details_section">
+      <h4>🔍 Image Matching Technology</h4>
+      <ul>
+        <li><strong>Perceptual Hashing:</strong> aHash algorithm for image similarity comparison</li>
+        <li><strong>Hamming Distance:</strong> Measures difference between binary hash values</li>
+        <li><strong>Database:</strong> Pre-indexed bird images in static/Birds directory</li>
+        <li><strong>API Integration:</strong> xeno-canto.org for real bird recordings</li>
+        <li><strong>Supported Formats:</strong> PNG, JPG, JPEG, WebP</li>
+      </ul>
+    </div>
+
+    <div class="details_section">
+      <h4>🎵 Audio Source Details</h4>
+      <p>The system retrieves authentic bird recordings from:</p>
+      <ul>
+        <li><strong>xeno-canto:</strong> World's largest collection of bird sounds
+          <ul>
+            <li>Community-contributed recordings from around the globe</li>
+            <li>High-quality audio files in MP3/WAV format</li>
+            <li>Metadata including location, date, and recorder information</li>
+          </ul>
+        </li>
+        <li><strong>Local Cache:</strong> Downloaded recordings stored for faster access</li>
+        <li><strong>Automatic Download:</strong> New recordings fetched when needed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="clear_button">
+    <button onclick="clearResults()">Clear Results</button>
+  </div>
+</div>
+{% endif %}
+
+<div id="load" style="display: none;">
+  <span class="loader"></span><br />
+  Processing...
+</div>
+
+{% if res %}
+<div class="result_container">
+  <div class="result_inner">
+    <div id="op_img">
+      <img src="{{ b_img }}" alt="{{ res }}" id="emotionEmoji" />
+    </div>
+    <div id="op_pre">
+      <h2>Predicted Bird: {{ res }}</h2>
+      <h2>Confidence: {{ pro }}</h2>
+      <audio controls>
+        <source
+          src="{{ url_for('play_audio', filename=audio_path) }}"
+          type="audio/{{ audio_path.split('.')[-1] }}"
+        />
+        Your browser does not support the audio tag.
+      </audio>
+      {% if wiki_url %}
+      <a href="{{ wiki_url }}" target="_blank" class="wiki_link">Learn more on Wikipedia</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="conversion_details">
+    <h3>How the Conversion Works</h3>
+    <div class="details_section">
+      <h4>🎵 Audio Processing Algorithm</h4>
+      <p><strong>Step 1: Audio Feature Extraction</strong></p>
+      <ul>
+        <li>The uploaded audio file is loaded using Librosa library</li>
+        <li>Audio is converted to mono channel and limited to 30 seconds duration</li>
+        <li>Multiple audio features are extracted simultaneously:
+          <ul>
+            <li><strong>Chroma STFT:</strong> Represents the 12 different pitch classes</li>
+            <li><strong>RMSE (Root Mean Square Energy):</strong> Measures overall loudness</li>
+            <li><strong>Spectral Centroid:</strong> Indicates where the "center of mass" of the spectrum is located</li>
+            <li><strong>Spectral Bandwidth:</strong> Measures the width of the frequency band</li>
+            <li><strong>Spectral Rolloff:</strong> Frequency below which 85% of the energy is concentrated</li>
+            <li><strong>Zero Crossing Rate:</strong> Rate at which the signal changes sign</li>
+            <li><strong>MFCC (Mel-Frequency Cepstral Coefficients):</strong> 20 coefficients representing timbral texture</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p><strong>Step 2: Feature Scaling</strong></p>
+      <ul>
+        <li>All extracted features are standardized using a pre-trained StandardScaler</li>
+        <li>This ensures features are on the same scale for fair comparison</li>
+      </ul>
+
+      <p><strong>Step 3: Neural Network Prediction</strong></p>
+      <ul>
+        <li>The scaled features are fed into an Artificial Neural Network (ANN) model</li>
+        <li>The ANN consists of multiple layers that learn complex patterns in bird vocalizations</li>
+        <li>The model outputs probability scores for each of the 10 bird species</li>
+        <li>The bird species with the highest probability is selected as the prediction</li>
+      </ul>
+
+      <p><strong>Step 4: Result Mapping</strong></p>
+      <ul>
+        <li>The predicted class index is mapped to the corresponding bird species name</li>
+        <li>Confidence percentage is calculated from the highest probability score</li>
+        <li>Bird image and Wikipedia link are retrieved based on the predicted species</li>
+      </ul>
+    </div>
+
+    <div class="details_section">
+      <h4>🤖 Machine Learning Model Details</h4>
+      <ul>
+        <li><strong>Model Type:</strong> Artificial Neural Network (ANN)</li>
+        <li><strong>Architecture:</strong> Multi-layer perceptron with hidden layers</li>
+        <li><strong>Input Features:</strong> 26 audio features (6 spectral + 20 MFCC)</li>
+        <li><strong>Output Classes:</strong> 10 bird species (Acrocephalus, Bubo, Caprimulgus, Cardinalis, Emberiza, Ficedula, Glaucidium, Hippolais, Melodia, Polyglottos)</li>
+        <li><strong>Training Data:</strong> Pre-processed bird audio recordings</li>
+        <li><strong>Framework:</strong> TensorFlow/Keras</li>
+      </ul>
+    </div>
+
+    <div class="details_section">
+      <h4>🔍 Bird Species Recognition Process</h4>
+      <p>The system recognizes birds by analyzing their unique vocal characteristics:</p>
+      <ul>
+        <li><strong>Acrocephalus:</strong> Warblers with complex songs</li>
+        <li><strong>Bubo:</strong> Owls with deep, resonant hoots</li>
+        <li><strong>Caprimulgus:</strong> Nightjars with distinctive calls</li>
+        <li><strong>Cardinalis:</strong> Cardinals with clear, whistling songs</li>
+        <li><strong>Emberiza:</strong> Buntings with varied vocalizations</li>
+        <li><strong>Ficedula:</strong> Flycatchers with sharp calls</li>
+        <li><strong>Glaucidium:</strong> Pygmy owls with high-pitched calls</li>
+        <li><strong>Hippolais:</strong> Warblers with melodic songs</li>
+        <li><strong>Melodia:</strong> Songbirds with musical phrases</li>
+        <li><strong>Polyglottos:</strong> Mockingbirds with extensive repertoires</li>
+      </ul>
+    </div>
+  </div>
+  <div class="clear_button">
+    <button onclick="clearResults()">Clear Results</button>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  // JavaScript to handle form submission event
+  document
+    .querySelector("#form_load")
+    .addEventListener("submit", function (event) {
+      // Prevent the default form submission behavior
+      event.preventDefault();
+
+      // Show loader when the form is submitted
+      let loader = document.querySelector("#load");
+      loader.style.display = "block";
+
+      // Submit the form programmatically after showing the loader
+      document.querySelector("#form_load").submit();
+    });
+
+  // Function to clear results
+  function clearResults() {
+    // Hide result containers
+    const resultContainers = document.querySelectorAll('.result_container');
+    resultContainers.forEach(container => {
+      container.style.display = 'none';
+    });
+
+    // Clear file inputs
+    document.getElementById('file_').value = '';
+    document.getElementById('image_file').value = '';
+
+    // Hide error messages if any
+    const errorMsgs = document.querySelectorAll('.error_msg');
+    errorMsgs.forEach(msg => {
+      msg.style.display = 'none';
+    });
+  }
+</script>
+
+{% endblock %}

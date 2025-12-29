@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BirdsSoundCassification</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100vh;
+      }
+
+      body {
+        overflow-x: hidden; /* Prevent horizontal scrollbar */
+      }
+
+      .top-bar {
+        width: 100%;
+        height: 15vh;
+        background-color: #333;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 2px solid white;
+      }
+
+      .prj_title {
+        color: white;
+        font-family: Arial Black;
+
+        display: inline-block;
+        position: relative;
+      }
+
+      .prj_title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px; /* Adjust as needed */
+        width: 100%;
+        height: 2px; /* Adjust as needed */
+        background-color: #70dbf3;
+        transition: width 0.3s ease;
+      }
+
+      .prj_title:hover::after {
+        width: 0%;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: 85vh;
+      }
+
+      .sidebar {
+        width: 20%;
+        height: 85vh;
+        background-color: #555;
+        color: #fff;
+      }
+
+      .content {
+        width: 100%;
+        height: 85vh;
+      }
+
+      .sidebar ul {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .sidebar ul li {
+        padding: 10px;
+      }
+
+      /* Button Styles */
+      .button {
+        margin: 30px auto 0;
+        overflow: hidden;
+        z-index: 111;
+        position: relative;
+        width: 150px;
+        height: 35px;
+        border-radius: 5px;
+      }
+
+      .button .inner {
+        position: absolute;
+        height: 100%;
+        width: 300%;
+        left: -100%;
+        z-index: -1;
+        transition: all 0.4s;
+        background: -webkit-linear-gradient(
+          right,
+          #0a0a0a,
+          #7d7c7c,
+          #0a0a0a,
+          #7d7c7c
+        );
+      }
+
+      .button:hover .inner {
+        left: 0;
+      }
+
+      .button button {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: none;
+        outline: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      /* For responsive layout */
+      @media (max-width: 768px) {
+        .sidebar,
+        .content {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <h1 class="prj_title">BIRD VOICE DETECTION</h1>
+    </div>
+
+    <div class="main">
+      <div class="sidebar">
+        <div class="button">
+          <div class="inner"></div>
+          <a href="/home" class="button">
+            <button type="button">Prediction</button>
+            <div class="inner"></div>
+          </a>
+        </div>
+        <div class="button">
+          <div class="inner"></div>
+          <a href="/graphs" class="button">
+            <button type="button">Graphs</button>
+            <div class="inner"></div>
+          </a>
+        </div>
+        <div class="button">
+          <div class="inner"></div>
+          <a href="/password" class="button">
+            <button type="button">Password</button>
+            <div class="inner"></div>
+          </a>
+        </div>
+        <div class="button">
+          <div class="inner"></div>
+          <a href="/logout" class="button">
+            <button type="button">Logout</button>
+            <div class="inner"></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="content">{% block content %} {% endblock %}</div>
+      </div>
+    </div>
+  </body>
+</html>

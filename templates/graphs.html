@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block content %}
+
+<link rel="stylesheet" href="/static/styles.css" />
+
+<style>
+  #i_example1 {
+    height: 85vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+</style>
+
+<body>
+  <div id="i_example1">
+    <br />
+    <h3 class="g_title">Ridge Classifier</h3>
+    <br />
+    <h4 class="g_title">Classification Report</h4>
+    <img
+      src="/static/graphs/r_cr.png"
+      alt="Image 1"
+      class="g_img"
+    /><br /><br />
+    <h4 class="g_title">Confusion Matrix</h4>
+    <img
+      src="/static/graphs/r_cm.png"
+      alt="Image 2"
+      class="g_img"
+    /><br /><br /><br />
+
+    <h3 class="g_title">Artificial Neural Network</h3>
+    <br />
+    <h4 class="g_title">Accuracy Plot Graph</h4>
+    <img
+      src="/static/graphs/a_ac.png"
+      alt="Image 3"
+      class="g_img"
+    /><br /><br />
+    <h4 class="g_title">Loss Plot Graph</h4>
+    <img
+      src="/static/graphs/a_ls.png"
+      alt="Image 4"
+      class="g_img"
+    /><br /><br />
+    <h4 class="g_title">Classification Report</h4>
+    <img
+      src="/static/graphs/a_cr.png"
+      alt="Image 3"
+      class="g_img"
+    /><br /><br />
+    <h4 class="g_title">Confusion Matrix</h4>
+    <img
+      src="/static/graphs/a_cm.png"
+      alt="Image 4"
+      class="g_img"
+    /><br /><br />
+  </div>
+</body>
+
+{% endblock %}
